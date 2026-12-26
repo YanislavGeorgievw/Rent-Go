@@ -6,6 +6,7 @@ import { date, eur, km, plural, when } from '../lib/labels'
 import type { Protocol, RentalDetails } from '../lib/types'
 import { Loading, PageHead, Plate, Problem } from '../ui/basic'
 import { CarArt } from '../ui/CarArt'
+import { DamagePhotos } from '../ui/DamagePhotos'
 import { FuelGauge } from '../ui/FuelGauge'
 import { Journey, RentalBadge, Stars } from '../ui/shared'
 
@@ -25,7 +26,7 @@ export function RentalPage() {
         <Journey r={r} />
       </section>
       <div className="two">
-        <div className="stack">{d.protocols.map((p) => <ProtocolCard key={p.type} p={p} rentalId={r.id} />)}</div>
+        <div className="stack">{d.protocols.map((p) => <ProtocolCard key={p.type} p={p} rentalId={r.id} />)}<DamagePhotos rentalId={r.id} readOnly /></div>
         <div className="stack">
           <section className="panel"><h2>Участници</h2>
             <dl><dt>Автомобил</dt><dd><Link to={`/cars/${r.carId}`}>{r.carName}</Link> <Plate small value={r.plate} /></dd><dt>Клиент</dt><dd><Link to={`/clients/${r.clientId}`}>{r.clientName}</Link></dd><dt>Телефон</dt><dd><a href={`tel:${r.clientPhone.replace(/[^\d+]/g, '')}`}><Phone size={14} /> {r.clientPhone}</a></dd><dt>Отдал</dt><dd>{r.issuedBy}, {when(r.startAt)}</dd>{d.returnedBy && <><dt>Приел</dt><dd>{d.returnedBy}, {when(r.actualEnd!)}</dd></>}</dl></section>

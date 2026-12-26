@@ -8,6 +8,7 @@ import { useClients, useDebounced, useRentals, useSave } from '../lib/hooks'
 import { date, eur, plural, when } from '../lib/labels'
 import type { Client } from '../lib/types'
 import { Badge, Button, Counter, Empty, Field, Loading, Modal, PageHead, Plate, Problem } from '../ui/basic'
+import { RiskCard } from '../ui/Risk'
 import { RentalBadge } from '../ui/shared'
 
 export function Clients() {
@@ -66,7 +67,7 @@ export function ClientPage() {
         <div className={`sign ${done.some((r) => r.returnStatus === 'PROBLEMS') ? 'red' : 'calm'}`}><b><Counter value={done.filter((r) => r.returnStatus === 'PROBLEMS').length} /></b><span>щети</span></div>
         <div className="sign blue"><b><Counter value={done.reduce((s, r) => s + (r.totalPrice ?? 0), 0)} format={(v) => eur(v)} /></b><span>общо платено</span></div>
       </section>
-      <section className="panel"><h2>Данни</h2><dl><dt>Телефон</dt><dd>{c.phone}</dd><dt>Имейл</dt><dd>{c.email ?? 'Няма'}</dd><dt>Книжка</dt><dd>{c.licenceNumber}</dd><dt>Състояние</dt><dd>{c.active ? 'Активен' : 'Спрян'}</dd></dl></section>
+      <div className="two even"><RiskCard clientId={id} /><section className="panel"><h2>Данни</h2><dl><dt>Телефон</dt><dd>{c.phone}</dd><dt>Имейл</dt><dd>{c.email ?? 'Няма'}</dd><dt>Книжка</dt><dd>{c.licenceNumber}</dd><dt>Състояние</dt><dd>{c.active ? 'Активен' : 'Спрян'}</dd></dl></section></div>
       <section className="panel"><h2>История</h2>{!mine.length ? <p className="muted">Клиентът още не е наемал автомобил.</p> : <div className="table-wrap"><table><caption className="sr">{plural(mine.length, 'наем', 'наема')}</caption><thead><tr><th>Автомобил</th><th>От</th><th>Срок</th><th>Състояние</th><th className="r">Цена</th></tr></thead>
         <tbody>{mine.map((r) => <tr key={r.id}><td><Link to={`/rentals/${r.id}`}>{r.carName}</Link> <Plate small value={r.plate} /></td><td>{when(r.startAt)}</td><td>{when(r.plannedEnd)}</td><td><RentalBadge r={r} /></td><td className="r">{r.totalPrice === null ? '–' : eur(r.totalPrice)}</td></tr>)}</tbody></table></div>}</section>
       {edit && <ClientForm client={c} onClose={() => setEdit(false)} />}

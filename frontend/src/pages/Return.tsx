@@ -8,7 +8,8 @@ import { useDebounced, useSave } from '../lib/hooks'
 import { eur, km, plural } from '../lib/labels'
 import type { Price, RentalDetails } from '../lib/types'
 import { Button, Counter, Field, Loading, PageHead, Plate, Problem } from '../ui/basic'
-import { DamagePicker, toDamages, type DamageDraft } from '../ui/DamagePicker'
+import { DamagePicker, newDamage, toDamages, type DamageDraft } from '../ui/DamagePicker'
+import { DamagePhotos } from '../ui/DamagePhotos'
 import { FuelGauge } from '../ui/FuelGauge'
 import { Stars } from '../ui/shared'
 
@@ -50,6 +51,7 @@ export function Return() {
             <h2>Километраж</h2>
             <Field label="Краен пробег" error={kmError} hint={`При отдаване: ${km(startKm)}`}>{(f) => <input {...f} autoFocus className="odometer" inputMode="numeric" maxLength={7} value={endKm} placeholder={String(startKm)} onChange={(e) => setEndKm(e.target.value.replace(/\D/g, ''))} />}</Field>
           </section>
+          <DamagePhotos rentalId={Number(id)} onConfirm={(part, text) => { setProblems(true); setDamages((all) => [...all, newDamage(part, text)]) }} />
           <section className="panel">
             <h2>Как се върна колата?</h2>
             <div className="verdict">

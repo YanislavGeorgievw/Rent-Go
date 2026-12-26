@@ -1,7 +1,14 @@
 spring:
   datasource:
-    url: ${TEST_DB_URL}
+    url: ${TEST_DB_URL}?currentSchema=${test.schema:test_1}
+  flyway:
+    default-schema: ${test.schema:test_1}
 rentgo:
+  ai:
+    text-model: ""
+    vision-model: ""
+  notifications:
+    scheduled: false
   uploads: target/test-uploads
   admin:
     username: admin

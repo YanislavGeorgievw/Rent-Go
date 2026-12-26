@@ -10,6 +10,7 @@ import { Button, Empty, Field, Loading, PageHead, Plate, Segments } from '../ui/
 import { TopCar } from '../ui/CarArt'
 import { DamagePicker, toDamages, type DamageDraft } from '../ui/DamagePicker'
 import { FuelGauge } from '../ui/FuelGauge'
+import { RiskCard } from '../ui/Risk'
 import { CarPicture } from '../ui/shared'
 import { ClientForm } from './Clients'
 
@@ -21,7 +22,8 @@ const inDays = (days: number) => toInput(new Date(Date.now() + days * 86_400_000
 export function Issue() {
   const [params] = useSearchParams()
   const go = useNavigate()
-  const [step, setStep] = useState(0)
+  const [step, setStepValue] = useState(0)
+  const setStep = (next: number) => { setStepValue(next); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const [client, setClient] = useState<Client | null>(null)
   const [adding, setAdding] = useState(false)
   const [text, setText] = useState('')
@@ -54,7 +56,7 @@ export function Issue() {
     <>
       <PageHead title="Отдаване" />
       <ol className="route" aria-label="Стъпки">
-        <motion.span className="route-car" initial={false} animate={{ left: `${(step / 2) * 100}%` }} transition={{ type: 'spring', stiffness: 90, damping: 16 }}><TopCar /></motion.span>
+        <span className="route-car" style={{ left: `calc(28px + (100% - 56px) * ${step / 2})` }}><TopCar /></span>
         {STEPS.map((s, i) => <li key={s} className={i < step ? 'done' : i === step ? 'now' : ''}><button type="button" disabled={i > step} onClick={() => setStep(i)} aria-current={i === step ? 'step' : undefined}><i>{i < step ? <Check size={15} /> : i + 1}</i>{s}</button></li>)}
       </ol>
       <AnimatePresence mode="wait" initial={false}>
@@ -63,6 +65,7 @@ export function Issue() {
             <section className="panel">
               <div className="panel-head"><h2>Кой наема?</h2><Button kind="plain" onClick={() => setAdding(true)}><UserPlus size={18} />Нов клиент</Button></div>
               <label className="search wide"><Search size={18} /><input autoFocus type="search" placeholder="Име, телефон или номер на книжка" value={text} onChange={(e) => setText(e.target.value)} /></label>
+              {client && <RiskCard key={client.id} clientId={client.id} compact />}
               <div className="pick-list">
                 {clients.data?.filter((c) => c.active).slice(0, 12).map((c) => (
                   <button key={c.id} type="button" className="pick" aria-pressed={client?.id === c.id} onClick={() => setClient(c)}><span className="avatar">{c.fullName[0]}</span><span><b>{c.fullName}</b><small>{c.phone} · книжка {c.licenceNumber}</small></span>{client?.id === c.id && <Check />}</button>))}

@@ -109,3 +109,21 @@ export interface Price {
   damagesAmount: number
   total: number
 }
+export interface Notice {
+  id: number
+  type: 'EXPIRING' | 'EXPIRED' | 'RISKY_CLIENT'
+  rentalId: number | null
+  clientId: number | null
+  message: string
+  createdAt: string
+  read: boolean
+}
+export interface Risk {
+  risky: boolean
+  reasons: string[]
+  probability: number | null
+  finishedRentals: number
+  averageRating: number
+  lateReturns: number
+  damagedReturns: number
+}

@@ -1,11 +1,14 @@
+import { lazy, Suspense } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { useMe } from './lib/hooks'
 import { Companies, Operators } from './pages/Admin'
+import { Advisor } from './pages/Advisor'
 import { CarPage } from './pages/CarPage'
 import { Cars } from './pages/Cars'
 import { ClientPage, Clients } from './pages/Clients'
 import { Issue } from './pages/Issue'
 import { Login } from './pages/Login'
+import { Notifications } from './pages/Notifications'
 import { Parking } from './pages/Parking'
 import { Prices } from './pages/Prices'
 import { PrintProtocol } from './pages/PrintProtocol'
@@ -14,6 +17,9 @@ import { Rentals } from './pages/Rentals'
 import { Return } from './pages/Return'
 import { Empty, Loading, Problem } from './ui/basic'
 import { Layout } from './ui/Layout'
+
+// Графиките се зареждат само при отваряне на справките.
+const Reports = lazy(() => import('./pages/Reports').then((m) => ({ default: m.Reports })))
 
 export function App() {
   const me = useMe()
@@ -46,7 +52,10 @@ export function App() {
         <Route path="/cars/:id" element={<CarPage />} />
         <Route path="/clients" element={<Clients />} />
         <Route path="/clients/:id" element={<ClientPage />} />
+        <Route path="/advisor" element={<Advisor />} />
         <Route path="/prices" element={<Prices />} />
+        <Route path="/reports" element={<Suspense fallback={<Loading />}><Reports /></Suspense>} />
+        <Route path="/notifications" element={<Notifications />} />
         {missing}
       </Route>
     </Routes>

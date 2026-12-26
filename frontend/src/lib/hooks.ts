@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useToast } from '../ui/Toast'
 import { api, ApiError } from './api'
-import type { Car, Client, Rate, Rental, User } from './types'
+import type { Car, Client, Notice, Rate, Rental, Risk, User } from './types'
 
 export const useMe = () =>
   useQuery({
@@ -13,6 +13,8 @@ export const useMe = () =>
 export const useCars = () => useQuery({ queryKey: ['cars'], queryFn: () => api<Car[]>('/cars') })
 export const useCar = (id: number) => useQuery({ queryKey: ['cars', id], queryFn: () => api<Car>(`/cars/${id}`) })
 export const useRentals = () => useQuery({ queryKey: ['rentals'], queryFn: () => api<Rental[]>('/rentals'), refetchInterval: 60_000 })
+export const useNotifications = (enabled = true) => useQuery({ queryKey: ['notifications'], queryFn: () => api<Notice[]>('/notifications'), refetchInterval: 60_000, enabled })
+export const useRisk = (clientId: number) => useQuery({ queryKey: ['clients', clientId, 'risk'], queryFn: () => api<Risk>(`/clients/${clientId}/risk`) })
 export const useRates = () => useQuery({ queryKey: ['rates'], queryFn: () => api<Rate[]>('/class-rates') })
 export const useClients = (search: string) =>
   useQuery({
@@ -25,14 +27,16 @@ export const useClients = (search: string) =>
 export function useSave<T, R>(send: (value: T) => Promise<R>, message: string | null, onDone?: (result: R) => void) {
   const cache = useQueryClient()
   const toast = useToast()
+  const refresh = () => cache.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'me' && q.queryKey[0] !== 'preview' })
   return useMutation<R, ApiError, T>({
     mutationFn: send,
     onSuccess: async (result) => {
-      await cache.invalidateQueries({ predicate: (q) => q.queryKey[0] !== 'me' })
+      await refresh()
       if (message) toast(message)
       onDone?.(result)
     },
-    onError: (e) => toast(e.message, 'error'),
+    // Част от промяната може вече да е записана, затова данните се обновяват и при грешка.
+    onError: (e) => { toast(e.message, 'error'); void refresh() },
   })
 }
 

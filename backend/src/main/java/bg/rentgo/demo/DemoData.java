@@ -7,6 +7,7 @@ import bg.rentgo.common.CarCategory;
 import bg.rentgo.common.CarClass;
 import bg.rentgo.companies.Company;
 import bg.rentgo.companies.CompanyRepository;
+import bg.rentgo.notifications.NotificationService;
 import bg.rentgo.pricing.*;
 import bg.rentgo.rentals.*;
 import bg.rentgo.users.*;
@@ -45,6 +46,7 @@ public class DemoData implements ApplicationRunner {
     private final RentalRepository rentals;
     private final ProtocolRepository protocols;
     private final ClientRatingRepository ratings;
+    private final NotificationService notifications;
     private final PasswordEncoder encoder;
     private final Clock clock;
     @Value("${DEMO_PASSWORD:}")
@@ -103,6 +105,7 @@ public class DemoData implements ApplicationRunner {
                 "Десислава Иванова", "Петър Ангелов", "Ралица Георгиева", "Димитър Василев", "Калоян Илиев",
                 "Виктория Попова");
         HISTORY.forEach(p -> past(fleet.get(p.car()), people.get(p.client()), team.get(p.operator()), p));
+        people.forEach(client -> notifications.checkRisk(client.getId(), null));
 
         Instant now = clock.instant();
         active(fleet.get(3), people.get(8), team.get(0), now.minus(Duration.ofHours(77)), now.minus(Duration.ofHours(5)));

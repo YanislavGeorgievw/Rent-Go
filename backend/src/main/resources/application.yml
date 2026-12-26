@@ -38,3 +38,16 @@ rentgo:
   admin:
     username: ${ADMIN_USERNAME:admin}
     password: ${ADMIN_PASSWORD:}
+  notifications:
+    expiring-within: 24h
+  ai:
+    # Локални модели през Ollama. Без тях препоръката работи с ключови думи.
+    ollama-url: ${OLLAMA_URL:http://localhost:11434}
+    text-model: ${OLLAMA_TEXT_MODEL:}
+    vision-model: ${OLLAMA_VISION_MODEL:}
+    timeout: 120s
+  risk:
+    model: classpath:ai/risk-model.json
+    max-average-rating: 2.5
+    min-damaged-returns: 2
+    min-late-returns: 2

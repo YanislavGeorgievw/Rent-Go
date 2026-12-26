@@ -1,14 +1,15 @@
 import { useQueryClient } from '@tanstack/react-query'
-import { Building2, CarFront, KeyRound, LogOut, SquareParking, Tags, Users, UserRoundCog } from 'lucide-react'
+import { Bell, Compass, Building2, CarFront, ChartColumn, KeyRound, LogOut, SquareParking, Tags, Users, UserRoundCog } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { NavLink, useLocation, useOutlet } from 'react-router'
 import { api } from '../lib/api'
+import { useNotifications } from '../lib/hooks'
 import type { User } from '../lib/types'
 import { TopCar } from './CarArt'
 
 const OPERATOR = [
   ['/', 'Паркинг', SquareParking], ['/rentals', 'Наеми', KeyRound], ['/cars', 'Автомобили', CarFront],
-  ['/clients', 'Клиенти', Users], ['/prices', 'Цени', Tags],
+  ['/clients', 'Клиенти', Users], ['/advisor', 'Съветник', Compass], ['/prices', 'Цени', Tags], ['/reports', 'Справки', ChartColumn], ['/notifications', 'Известия', Bell],
 ] as const
 const ADMIN = [['/companies', 'Фирми', Building2], ['/operators', 'Оператори', UserRoundCog]] as const
 
@@ -16,6 +17,7 @@ export function Layout({ user }: { user: User }) {
   const cache = useQueryClient()
   const { pathname } = useLocation()
   const outlet = useOutlet()
+  const unread = useNotifications(user.role === 'OPERATOR').data?.filter((n) => !n.read).length ?? 0
   const items = user.role === 'ADMIN' ? ADMIN : OPERATOR
   const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to))
   const logout = async () => {
@@ -33,6 +35,7 @@ export function Layout({ user }: { user: User }) {
             <NavLink key={to} to={to} end={to === '/'} className={isActive(to) ? 'active' : ''}>
               <span className="lane">{isActive(to) && <motion.span layoutId="nav-car" className="nav-car" transition={{ type: 'spring', stiffness: 170, damping: 22 }}><TopCar /></motion.span>}</span>
               <Icon size={21} /><span>{label}</span>
+              {to === '/notifications' && unread > 0 && <motion.b key={unread} className="nav-count" initial={{ scale: 1.6 }} animate={{ scale: 1 }} aria-label={`${unread} непрочетени`}>{unread}</motion.b>}
             </NavLink>
           ))}
         </nav>

@@ -52,7 +52,7 @@ public abstract class IntegrationTest {
         if (!db.equals("car_rental_test")) {
             throw new IllegalStateException("Тестовете работят само с car_rental_test, а не с " + db);
         }
-        String tables = String.join(", ", jdbc.sql("select tablename from pg_tables where schemaname = 'public' "
+        String tables = String.join(", ", jdbc.sql("select tablename from pg_tables where schemaname = current_schema() "
                 + "and tablename <> 'flyway_schema_history'").query(String.class).list());
         jdbc.sql("truncate " + tables + " restart identity cascade").update();
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
