@@ -1,0 +1,27 @@
+# Local settings, database files, uploads and logs
+.local/
+.env
+*.log
+logs/
+uploads/
+
+# Private planning notes
+.ai-context/
+
+# Java
+target/
+*.class
+hs_err_pid*
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Editors and systems
+.idea/
+*.iml
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
