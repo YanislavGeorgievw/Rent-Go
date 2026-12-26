@@ -21,7 +21,7 @@ export function Journey({ r }: { r: Rental }) {
   const left = end - now
   return (
     <div className={`journey ${r.overdue || r.late ? 'late' : ''}`}>
-      <div className="track"><motion.span initial={{ left: '0%' }} animate={{ left: `${progress * 100}%` }} transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}><TopCar color={r.overdue || r.late ? '#ff5a4f' : '#ffc400'} /></motion.span></div>
+      <div className="track"><motion.span initial={{ left: '0%' }} animate={{ left: `${progress * 100}%` }} transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}><TopCar color={r.overdue || r.late ? '#ff5a4f' : '#8a35ee'} /></motion.span></div>
       <div className="track-labels"><span>{when(r.startAt)}</span>
         <b>{r.actualEnd ? `върнат ${when(r.actualEnd)}` : r.overdue ? `закъснява с ${span(left)}` : `остават ${span(left)}`}</b><span>{when(r.plannedEnd)}</span></div>
     </div>

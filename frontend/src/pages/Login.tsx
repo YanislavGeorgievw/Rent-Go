@@ -15,7 +15,7 @@ const Skyline = () => (
       <g key={shift + x} transform={`translate(${shift + x} ${170 - h})`}>
         <rect width="44" height={h} fill="#1a2233" />
         {Array.from({ length: Math.floor(h / 22) }, (_, r) => [8, 26].map((wx, c) => (
-          <rect key={`${r}${c}`} x={wx} y={10 + r * 20} width="9" height="11" fill={(i * 7 + r * 3 + c * 5) % 4 === 0 ? '#ffc400' : '#27324a'} />)))}
+          <rect key={`${r}${c}`} x={wx} y={10 + r * 20} width="9" height="11" fill={(i * 7 + r * 3 + c * 5) % 4 === 0 ? '#b98cff' : '#27324a'} />)))}
       </g>)))}
   </svg>
 )
@@ -44,11 +44,11 @@ export function Login() {
         <motion.div className="hero-car" initial={{ x: '-120%' }} animate={state === 'go' ? { x: '260%' } : { x: 0 }}
           transition={state === 'go' ? { duration: 0.8, ease: [0.6, 0, 0.9, 0.5] } : { type: 'spring', stiffness: 40, damping: 13 }}>
           <span className={`beam ${username ? 'on' : ''}`} />
-          <CarArt category="SUV" color="#ffc400" lights={!!username} className="driving" />
+          <CarArt category="SUV" color="#7820e0" lights={!!username} className="driving" />
         </motion.div>
       </div>
       <motion.form onSubmit={submit} noValidate initial={{ opacity: 0, y: 30 }} animate={error ? { opacity: 1, y: 0, x: [0, -10, 9, -5, 0] } : { opacity: 1, y: 0 }}>
-        <div className="brand">Rent<span>-</span>Go</div>
+        <div className="login-brand"><img className="brand" src="/logo.png" width="780" height="221" alt="Rent&amp;Go" /></div>
         <h1>Добре дошли на смяна</h1>
         <Field label="Потребителско име" error={error?.fields.username}>{(p) => <input {...p} autoFocus autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />}</Field>
         <Field label="Парола" error={error?.fields.password}>{(p) => (

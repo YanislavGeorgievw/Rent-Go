@@ -96,7 +96,7 @@ export const Badge = ({ tone, children }: { tone: 'green' | 'blue' | 'red' | 'ye
 export function Empty({ title, text, children }: { title: string; text: string; children?: ReactNode }) {
   return (
     <div className="empty">
-      <svg viewBox="0 0 200 60" aria-hidden><path d="M0 50h200" stroke="currentColor" strokeWidth="2" /><path d="M8 50h30m20 0h30m20 0h30m20 0h30" stroke="var(--yellow)" strokeWidth="4" /><path d="M88 46 100 14l12 32Z" fill="#ff7a1a" /><path d="M94 32h12M91 40h18" stroke="#fff" strokeWidth="4" /><rect x="82" y="45" width="36" height="5" rx="2" fill="#ff7a1a" /></svg>
+      <svg viewBox="0 0 200 60" aria-hidden><path d="M0 50h200" stroke="currentColor" strokeWidth="2" /><path d="M8 50h30m20 0h30m20 0h30m20 0h30" stroke="var(--accent)" strokeWidth="4" /><path d="M88 46 100 14l12 32Z" fill="#ff7a1a" /><path d="M94 32h12M91 40h18" stroke="#fff" strokeWidth="4" /><rect x="82" y="45" width="36" height="5" rx="2" fill="#ff7a1a" /></svg>
       <h3>{title}</h3><p>{text}</p>{children}
     </div>
   )

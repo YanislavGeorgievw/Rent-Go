@@ -29,7 +29,7 @@ export function Layout({ user }: { user: User }) {
   return (
     <div className="shell">
       <aside className="road">
-        <div className="brand">Rent<span>-</span>Go</div>
+        <img className="brand" src="/logo.png" width="780" height="221" alt="Rent&amp;Go" />
         <nav aria-label="Основно меню">
           {items.map(([to, label, Icon]) => (
             <NavLink key={to} to={to} end={to === '/'} className={isActive(to) ? 'active' : ''}>

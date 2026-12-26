@@ -50,7 +50,7 @@ export function CarArt({ category, color, lights = false, className = '' }:
   )
 }
 
-export const TopCar = ({ color = '#ffc400' }: { color?: string }) => (
+export const TopCar = ({ color = '#8a35ee' }: { color?: string }) => (
   <svg viewBox="0 0 24 44" width="18" height="33" aria-hidden>
     <rect x="1" y="8" width="3" height="8" rx="1.5" fill="#000" /><rect x="20" y="8" width="3" height="8" rx="1.5" fill="#000" />
     <rect x="1" y="29" width="3" height="8" rx="1.5" fill="#000" /><rect x="20" y="29" width="3" height="8" rx="1.5" fill="#000" />
