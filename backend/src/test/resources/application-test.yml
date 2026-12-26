@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL}
+rentgo:
+  uploads: target/test-uploads
+  admin:
+    username: admin
+    password: test-admin-password
