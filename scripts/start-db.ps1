@@ -21,7 +21,7 @@ if (-not (Test-Path (Join-Path $DataDir 'PG_VERSION'))) {
         & "$bin\initdb.exe" -D $DataDir -U postgres -A scram-sha-256 --pwfile=$pw -E UTF8 --locale=C --locale-provider=builtin --builtin-locale=C.UTF-8 | Out-Null
         if ($LASTEXITCODE) { throw 'initdb failed' }
     } finally { Remove-Item $pw -ErrorAction SilentlyContinue }
-    Add-Content -Encoding ascii (Join-Path $DataDir 'postgresql.conf') "`nport = $DbPort`nlisten_addresses = 'localhost'"
+    Add-Content -Encoding ascii (Join-Path $DataDir 'postgresql.conf') "`nport = $DbPort`nlisten_addresses = 'localhost'`ncluster_name = 'Rent&Go'"
 }
 
 & "$bin\pg_isready.exe" -h localhost -p $DbPort | Out-Null
